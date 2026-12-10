@@ -2,9 +2,9 @@
 
 Open `preview/index.html` in a browser for the standalone preview. See `qa/RESULTS.md` for competitor benchmark and measured QA results. V3 adds buyer navigation, technical content structure, clearer product details, form validation and accessible scroll motion. The preview is a separate implementation, not an exact rendering of the Next.js application.
 
-# APEX Automotive — Next.js website
+# Sahiwal Automative — Next.js website
 
-A responsive B2B manufacturer website based on the supplied APEX Automotive PRD and screenshots. Built with Next.js App Router, TypeScript, Tailwind CSS 3, Material UI 7, and lightweight CSS/IntersectionObserver motion. No external image service or animation dependency is required.
+A responsive B2B manufacturer website based on the supplied Sahiwal Automative PRD and screenshots. Built with Next.js App Router, TypeScript, Tailwind CSS 3, Material UI 7, and lightweight CSS/IntersectionObserver motion. No external image service or animation dependency is required.
 
 ## Start locally
 
