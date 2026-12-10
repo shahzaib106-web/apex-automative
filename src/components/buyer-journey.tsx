@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Reveal } from './reveal';
-export function QuickLinks() { return <div className="buyer-links"><div className="shell buyer-grid">{[['01', 'Browse components', 'Product range', '/products'], ['02', 'Manufacturing & quality', 'Our approach', '/manufacturing'], ['03', 'Confirm vehicle fitment', 'Request a technical review', '/vehicle-compatibility']].map(([n, t, d, h]) => <Link href={h} key={h}><span className="index-label">{n}</span><span><strong>{t}</strong><small>{d}</small></span><span className="link-arrow" aria-hidden="true">→</span></Link>)}</div></div>; }
+export function QuickLinks() { return <div className="buyer-links"><div className="shell buyer-grid">{[['01', 'Browse brake cylinders', 'Product range', '/products'], ['02', 'Manufacturing & quality', 'Our approach', '/manufacturing'], ['03', 'Confirm vehicle fitment', 'Request a technical review', '/vehicle-compatibility']].map(([n, t, d, h]) => <Link href={h} key={h}><span className="index-label">{n}</span><span><strong>{t}</strong><small>{d}</small></span><span className="link-arrow" aria-hidden="true">→</span></Link>)}</div></div>; }
 export function SectionHeading({ label, title, description, action }: {
     label: string;
     title: string;
