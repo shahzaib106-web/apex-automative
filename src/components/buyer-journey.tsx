@@ -6,7 +6,7 @@ export function SectionHeading({ label, title, description, action }: {
     title: string;
     description?: string;
     action?: React.ReactNode;
-}) { return <div className="section-heading"><div><p className="eyebrow">{label}</p><h2>{title}</h2>{description && <p className="text-muted mt-3 max-w-[650px]">{description}</p>}</div>{action}</div>; }
+}) { return <Reveal><div className="section-heading"><div><p className="eyebrow">{label}</p><h2>{title}</h2>{description && <p className="text-muted mt-3 max-w-[650px]">{description}</p>}</div>{action}</div></Reveal>; }
 export function InfoCards({ items }: {
     items: string[][];
 }) { return <div className="grid gap-6 md:grid-cols-3">{items.map(([title, description], i) => <Reveal key={title} delay={i * 60} className="info-card"><span className="index-label">0{i + 1}</span><h3>{title}</h3><p className="text-muted mt-3">{description}</p></Reveal>)}</div>; }

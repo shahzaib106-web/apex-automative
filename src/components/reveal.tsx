@@ -1,24 +1,41 @@
 'use client';
 import { useEffect, useRef, type ReactNode, type CSSProperties } from 'react';
-export function Reveal({ children, className = '', delay = 0 }: {
+
+/**
+ * Scroll-reveal animation. Content is only offset/faded when below the fold
+ * (no flash, and nothing stays hidden if JS fails), then animates in with a
+ * smooth ease as it enters the viewport. Variants: up, left, right, zoom.
+ */
+export function Reveal({ children, className = '', delay = 0, variant = 'up' }: {
     children: ReactNode;
     className?: string;
     delay?: number;
+    variant?: 'up' | 'left' | 'right' | 'zoom';
 }) {
     const ref = useRef<HTMLDivElement>(null);
     useEffect(() => {
         const el = ref.current;
-        if (!el || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches || el.getBoundingClientRect().top < window.innerHeight * .85)
+        if (!el || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
             return;
-        // Keep content visible if JavaScript or observation fails.
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+            el.classList.add('reveal-visible');
+            return;
+        }
+        el.classList.add('reveal-hidden');
         const observer = new IntersectionObserver(entries => {
             if (entries.some(entry => entry.isIntersecting)) {
-                el.classList.add('v3-reveal');
+                el.classList.remove('reveal-hidden');
+                el.classList.add('reveal-visible');
                 observer.disconnect();
             }
-        }, { threshold: .08 });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
         observer.observe(el);
-        return () => { observer.disconnect(); el.classList.remove('v3-reveal'); };
+        return () => observer.disconnect();
     }, []);
-    return <div ref={ref} className={className} style={{ '--reveal-delay': `${delay}ms` } as CSSProperties}>{children}</div>;
+    return (
+        <div ref={ref} className={`reveal reveal-${variant} ${className}`} style={{ '--reveal-delay': `${delay}ms` } as CSSProperties}>
+            {children}
+        </div>
+    );
 }

@@ -7,8 +7,22 @@ export function ScrollControls() {
     const [visible, setVisible] = useState(false);
     const pathname = usePathname();
     useEffect(() => {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let ticking = false;
+        const parallax = () => {
+            ticking = false;
+            if (reducedMotion) return;
+            document.querySelectorAll<HTMLElement>('[data-parallax]').forEach(el => {
+                const r = el.getBoundingClientRect();
+                if (r.bottom < 0 || r.top > innerHeight) return;
+                const speed = parseFloat(el.dataset.parallax || '0.08');
+                const offset = (r.top + r.height / 2 - innerHeight / 2) * -speed;
+                el.style.transform = `translateY(${offset.toFixed(1)}px) scale(1.14)`;
+            });
+        };
         const update = () => {
             const max = document.documentElement.scrollHeight - innerHeight;
+            if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
             if (bar.current)
                 bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
             setVisible(scrollY > 350);
