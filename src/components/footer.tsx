@@ -1,0 +1,20 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import { QuoteButton } from './quote-button';
+import { publishedProducts } from '@/lib/storage';
+const company = [['About us', '/about'], ['Manufacturing', '/manufacturing'], ['Quality control', '/quality'], ['Contact us', '/contact']];
+function FooterLinks({ title, links }: {
+    title: string;
+    links: string[][];
+}) {
+    return <div><h2>{title}</h2><ul>{links.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></div>;
+}
+export async function Footer() {
+    const catalog = [['All products', '/products'], ...(await publishedProducts()).map(p => [p.title, `/products/${p.slug}`]), ['Vehicle compatibility', '/vehicle-compatibility']];
+    return <footer className="site-footer"><div className="shell">
+    <div className="footer-grid"><div className="footer-brand"><Link href="/" aria-label="APEX Automotive home"><Image src="/images/logo.webp" width={224} height={64} alt="APEX Automotive" className="footer-logo"/></Link><p>Suspension pipes and automotive tubular components for customer-specific requirements.</p></div>
+      <FooterLinks title="Company" links={company}/><FooterLinks title="Products & applications" links={catalog}/>
+      <div className="footer-contact"><h2>Start an enquiry</h2><p>Send your specifications, drawings or bulk order requirements.</p><QuoteButton /></div>
+    </div><div className="footer-bottom"><span>© {new Date().getFullYear()} APEX Automotive. All rights reserved.</span><Link href="/privacy">Privacy policy</Link></div>
+  </div></footer>;
+}

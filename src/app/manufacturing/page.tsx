@@ -1,0 +1,10 @@
+import { Hero, Photo, QuotePanel } from '@/components/sections';
+import { SectionHeading, TextLink } from '@/components/buyer-journey';
+import { Reveal } from '@/components/reveal';
+import { assets } from '@/data/catalog';
+import { getPage } from '@/lib/storage';
+import { meta } from '@/lib/seo';
+export const dynamic = 'force-dynamic';
+export async function generateMetadata() { const p = await getPage('manufacturing'); return meta('Manufacturing', p.description, '/manufacturing', p.image); }
+const stages = [['Material preparation', 'Agree material and dimensional requirements.', '/images/shock-absorber-tubes.webp', 'Illustrative raw metal tubes'], ['Tube processing', 'Discuss forming and machining requirements.', assets.manufacturing, 'Illustrative industrial tube processing equipment'], ['Final inspection', 'Confirm inspection requirements before release.', assets.quality, 'Illustrative dimensional check']];
+export default async function Manufacturing() { const p = await getPage('manufacturing'); return <><Hero copy={p}/><div className="shell section-space space-y-10"><section><SectionHeading label="Production stages" title="From material to component" description="Illustrative overview; actual equipment and production stages require confirmation."/><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{stages.map(([title, text, src, alt], i) => <Reveal key={title} delay={i * 75} className="process-card"><Photo src={src} alt={alt} className="aspect-[1.7]"/><div className="p-6"><p className="index-label mb-2">STEP 0{i + 1}</p><h3>{title}</h3><p className="text-muted mt-2">{text}</p></div></Reveal>)}</div></section><div className="v3-alt p-6 sm:p-10 rounded-md"><p className="eyebrow">Technical enquiries</p><h2>Start with your drawing.</h2><p className="intro mt-3">Tell us the required material, tube dimensions, tolerances, finish and order quantity.</p><TextLink href="/products">Browse products</TextLink></div><QuotePanel title="Discuss your manufacturing needs"/></div></>; }
