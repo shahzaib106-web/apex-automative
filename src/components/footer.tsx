@@ -10,7 +10,7 @@ function FooterLinks({ title, links }: {
     return <div><h2>{title}</h2><ul>{links.map(([label, href]) => <li key={href}><Link href={href}>{label}</Link></li>)}</ul></div>;
 }
 export async function Footer() {
-    const catalog = [['All products', '/products'], ...(await publishedProducts()).map(p => [p.title, `/products/${p.slug}`]), ['Vehicle compatibility', '/vehicle-compatibility']];
+    const catalog = [['All products', '/products'], ...(await publishedProducts()).slice(0, 6).map(p => [p.title, `/products/${p.slug}`]), ['Vehicle compatibility', '/vehicle-compatibility']];
     return <footer className="site-footer"><div className="shell">
     <div className="footer-grid"><div className="footer-brand"><Link href="/" aria-label="APEX Automotive home"><Image src="/images/logo.webp" width={224} height={64} alt="APEX Automotive" className="footer-logo"/></Link><p>Suspension pipes and automotive tubular components for customer-specific requirements.</p></div>
       <FooterLinks title="Company" links={company}/><FooterLinks title="Products & applications" links={catalog}/>

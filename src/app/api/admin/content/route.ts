@@ -26,7 +26,7 @@ export async function PUT(req: Request) {
     if (Object.keys(defaultPages).some(k => !pages[k]) || Object.keys(pages).some(k => !defaultPages[k]))
         return failure('All eight page keys must be present.', 422);
     try {
-        for (const image of [...products.map(p => p.image), ...Object.values(pages).flatMap(p => p.image ? [p.image] : [])])
+        for (const image of [...products.flatMap(p => [p.image, ...(p.images || [])]), ...Object.values(pages).flatMap(p => p.image ? [p.image] : [])])
             await access(path.join(process.cwd(), 'public', image.slice(1)));
     }
     catch {
